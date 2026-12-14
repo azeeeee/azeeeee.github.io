@@ -431,7 +431,9 @@ function draw() {
         }
       } else if (g.icon === 'landmark') {
         const src = ICON[g.iconName];
-        const sz = hover === p ? 28 : 22;
+        const natural = (src && src.naturalWidth) || 16;
+        const base = natural >= 32 ? 32 : 22;
+        const sz = hover === p ? base + 4 : base;
         if (src && src.complete && src.naturalWidth) {
           ctx.imageSmoothingEnabled = false;
           ctx.drawImage(src, sx - sz / 2, sy - sz / 2, sz, sz);
@@ -474,7 +476,7 @@ function draw() {
     const isStore = rdata().groups.some(g => g.icon === 'storehouse' && g.points.includes(hover));
     const isLandmark = rdata().groups.some(g => g.icon === 'landmark' && g.points.includes(hover));
     ctx.beginPath();
-    ctx.arc(sx, sy, isStore ? 17 : (isSkull ? 13 : (isLandmark ? 14 : 12)), 0, Math.PI * 2);
+    ctx.arc(sx, sy, isStore ? 17 : (isSkull ? 13 : (isLandmark ? 18 : 12)), 0, Math.PI * 2);
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#fff';
     ctx.stroke();
